@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "name": "Amina Rahman",
+    "location": "Dhaka, Bangladesh",
+    "speciality": "Indoor Plants",
+    "image": "http://localhost:3000/assets/gardenere1.jpg",
+    "status": "active"
+  },
+  {
+    "id": 2,
+    "name": "Rafiq Islam",
+    "location": "Chittagong, Bangladesh",
+    "speciality": "Organic Gardening",
+    "image": "http://localhost:3000/assets/gardenere2.jpg",
+    "status": "active"
+  },
+  {
+    "id": 3,
+    "name": "Nazia Karim",
+    "location": "Sylhet, Bangladesh",
+    "speciality": "Vertical Gardens",
+    "image": "http://localhost:3000/assets/gardenere3.jpg",
+    "status": "active"
+  },
+  {
+    "id": 4,
+    "name": "Tanvir Alam",
+    "location": "Khulna, Bangladesh",
+    "speciality": "Composting",
+    "image": "http://localhost:3000/assets/gardenere4.jpg",
+    "status": "active"
+  },
+  {
+    "id": 5,
+    "name": "Shamima Sultana",
+    "location": "Rajshahi, Bangladesh",
+    "speciality": "Balcony Gardening",
+    "image": "http://localhost:3000/assets/gardenere5.jpg",
+    "status": "active"
+  },
+  {
+    "id": 6,
+    "name": "Mizanur Rahman",
+    "location": "Barisal, Bangladesh",
+    "speciality": "Hydroponics",
+    "image": "http://localhost:3000/assets/gardenere6.jpg",
+    "status": "active"
+  },
+  {
+    "id": 7,
+    "name": "Sadia Ahmed",
+    "location": "Rangpur, Bangladesh",
+    "speciality": "Herb Gardens",
+    "image": "http://localhost:3000/assets/gardenere7.jpg",
+    "status": "inactive"
+  },
+  {
+    "id": 8,
+    "name": "Jamal Hossain",
+    "location": "Mymensingh, Bangladesh",
+    "speciality": "Fruit Trees",
+    "image": "http://localhost:3000/assets/gardenere8.jpg",
+    "status": "inactive"
+  },
+  {
+    "id": 9,
+    "name": "Khadija Begum",
+    "location": "Narayanganj, Bangladesh",
+    "speciality": "Succulents",
+    "image": "http://localhost:3000/assets/gardenere9.jpg",
+    "status": "inactive"
+  },
+  {
+    "id": 10,
+    "name": "Tariq Hasan",
+    "location": "Comilla, Bangladesh",
+    "speciality": "Urban Farming",
+    "image": "http://localhost:3000/assets/gardenere10.jpg",
+    "status": "inactive"
+  }
+]
