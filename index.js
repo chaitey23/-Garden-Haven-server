@@ -39,7 +39,10 @@ const gardenersCollection = client.db("gardenHavenDB").collection('gardeners');
         
       res.send(activeGardeners);
     });
-   
+   app.get("/exploreGardeners", async(req,res)=>{
+    const allGardeners = await gardenersCollection.find({}).toArray();
+    res.send(allGardeners)
+   })
 
     // Send a ping to confirm a successful connection
     await client.db("admin").command({ ping: 1 });
