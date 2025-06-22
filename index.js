@@ -30,8 +30,6 @@ const gardenersCollection = client.db("gardenHavenDB").collection('gardeners');
       const result = await gardenersCollection.insertMany(gardenersSeed);
       res.send(result);
     });
-
-    // Active gardeners fetch route
     app.get('/gardeners', async (req, res) => {
       const activeGardeners = await gardenersCollection
         .find({ status: 'active' })
@@ -41,7 +39,7 @@ const gardenersCollection = client.db("gardenHavenDB").collection('gardeners');
         
       res.send(activeGardeners);
     });
-
+   
 
     // Send a ping to confirm a successful connection
     await client.db("admin").command({ ping: 1 });
