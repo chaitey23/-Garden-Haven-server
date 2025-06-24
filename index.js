@@ -4,7 +4,8 @@ const app = express();
 const port = process.env.PORT || 3000;
 require('dotenv').config()
 const { MongoClient, ServerApiVersion } = require('mongodb');
-const gardenersSeed = require('./Data/gardeners.json')
+const gardenersSeed = require('./Data/gardeners.json');
+const tipsSeed = require('./GardenTips/gardenTips.json')
 app.use(cors());
 app.use(express.json());
 app.use('/assets',express.static('assets'))
@@ -23,6 +24,8 @@ async function run() {
     // Connect the client to the server	(optional starting in v4.7)
     await client.connect();
 const gardenersCollection = client.db("gardenHavenDB").collection('gardeners');
+const tipsCollection = client.db("gardenHavenDB").collection("tips");
+
    app.get('/seed-gardeners', async (req, res) => {
       const count = await gardenersCollection.estimatedDocumentCount();
       if (count > 0) return res.send({ message: 'Already seeded' });
@@ -43,6 +46,34 @@ const gardenersCollection = client.db("gardenHavenDB").collection('gardeners');
     const allGardeners = await gardenersCollection.find({}).toArray();
     res.send(allGardeners)
    })
+   app.get('/seed-tips', async(req,res)=>{
+    const count = await tipsCollection.estimatedDocumentCount();
+    if(count > 0) 
+      return res.send({message : "Tips already seeded",count})
+    const result = await tipsCollection.insertMany(tipsSeed)
+    res.send(result)
+   })
+   app.get("/tips", async(req,res)=>{
+    const result = await tipsCollection.find({availability :"public"}).limit(8)
+    .toArray()
+    console.log("availability Tips",result);
+    
+    res.send(result)
+   })
+   app.get("/tips/:id", async(req,res)=>{
+    const id = req.params.id;
+    const objectId = require("mongodb").ObjectId;
+    const tip = await tipsCollection.findOne({_id: new objectId(id)})
+    res.send(tip)
+   })
+app.patch("/tips/like/:id", async(req,res)=>{
+  const id = req.params.id;
+  const objectId = require("mongodb").ObjectId;
+  const result = await tipsCollection.updateOne({_id: new objectId (id)},
+  {$inc: {totalLiked: 1}}
+);
+res.send(result)
+});
 
     // Send a ping to confirm a successful connection
     await client.db("admin").command({ ping: 1 });
