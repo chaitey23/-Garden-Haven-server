@@ -5,7 +5,11 @@
     "location": "Dhaka, Bangladesh",
     "speciality": "Indoor Plants",
     "image": "http://localhost:3000/assets/gardenere1.jpg",
-    "status": "active"
+    "status": "active",
+    "age": 32,
+    "gender": "Female",
+    "experience": "4 years",
+    "totalTips": 15
   },
   {
     "id": 2,
@@ -14,6 +18,11 @@
     "speciality": "Organic Gardening",
     "image": "http://localhost:3000/assets/gardenere2.jpg",
     "status": "active"
+    ,
+    "age": 40,
+    "gender": "Male",
+    "experience": "8 years",
+    "totalTips": 23
   },
   {
     "id": 3,
@@ -22,6 +31,11 @@
     "speciality": "Vertical Gardens",
     "image": "http://localhost:3000/assets/gardenere3.jpg",
     "status": "active"
+    ,
+    "age": 29,
+    "gender": "Female",
+    "experience": "3 years",
+    "totalTips": 11
   },
   {
     "id": 4,
@@ -30,6 +44,11 @@
     "speciality": "Composting",
     "image": "http://localhost:3000/assets/gardenere4.jpg",
     "status": "active"
+    ,
+    "age": 36,
+    "gender": "Male",
+    "experience": "6 years",
+    "totalTips": 18
   },
   {
     "id": 5,
@@ -38,6 +57,11 @@
     "speciality": "Balcony Gardening",
     "image": "http://localhost:3000/assets/gardenere5.jpg",
     "status": "active"
+    ,
+    "age": 34,
+    "gender": "Female",
+    "experience": "5 years",
+    "totalTips": 14
   },
   {
     "id": 6,
@@ -46,6 +70,11 @@
     "speciality": "Hydroponics",
     "image": "http://localhost:3000/assets/gardenere6.jpg",
     "status": "active"
+    ,
+    "age": 38,
+    "gender": "Male",
+    "experience": "7 years",
+    "totalTips": 20
   },
   {
     "id": 7,
@@ -54,6 +83,11 @@
     "speciality": "Herb Gardens",
     "image": "http://localhost:3000/assets/gardenere7.jpg",
     "status": "inactive"
+    ,
+    "age": 30,
+    "gender": "Female",
+    "experience": "4 years",
+    "totalTips": 9
   },
   {
     "id": 8,
@@ -62,6 +96,11 @@
     "speciality": "Fruit Trees",
     "image": "http://localhost:3000/assets/gardenere8.jpg",
     "status": "inactive"
+    ,
+    "age": 45,
+    "gender": "Male",
+    "experience": "10 years",
+    "totalTips": 25
   },
   {
     "id": 9,
@@ -70,6 +109,11 @@
     "speciality": "Succulents",
     "image": "http://localhost:3000/assets/gardenere9.jpg",
     "status": "inactive"
+    ,
+    "age": 33,
+    "gender": "Female",
+    "experience": "5 years",
+    "totalTips": 12
   },
   {
     "id": 10,
@@ -78,5 +122,10 @@
     "speciality": "Urban Farming",
     "image": "http://localhost:3000/assets/gardenere10.jpg",
     "status": "inactive"
+    ,
+    "age": 41,
+    "gender": "Male",
+    "experience": "9 years",
+    "totalTips": 19
   }
 ]

@@ -53,13 +53,16 @@ const tipsCollection = client.db("gardenHavenDB").collection("tips");
     const result = await tipsCollection.insertMany(tipsSeed)
     res.send(result)
    })
-   app.get("/tips", async(req,res)=>{
-    const result = await tipsCollection.find({availability :"public"}).limit(8)
-    .toArray()
-    console.log("availability Tips",result);
-    
+  app.get("/tips", async(req,res) =>{
+    const status = req.query.status;
+    let filter = {};
+    if(status === "public"){
+      filter ={availability : "public"}
+    }
+    const result = await tipsCollection.find(filter).limit(50).toArray()
     res.send(result)
-   })
+  })
+   
    app.get("/tips/:id", async(req,res)=>{
     const id = req.params.id;
     const objectId = require("mongodb").ObjectId;
