@@ -2,15 +2,17 @@ const express = require('express');
 const cors = require('cors');
 const app = express();
 const port = process.env.PORT || 3000;
-require('dotenv').config()
+require('dotenv').config();
 const { MongoClient, ServerApiVersion } = require('mongodb');
 const gardenersSeed = require('./Data/gardeners.json');
-const tipsSeed = require('./GardenTips/gardenTips.json')
+const tipsSeed = require('./GardenTips/gardenTips.json');
+
 app.use(cors());
 app.use(express.json());
-app.use('/assets',express.static('assets'))
+app.use('/assets', express.static('assets'));
+
 const uri = `mongodb+srv://${process.env.DB_USER}:${process.env.DB_PASS}@cluster0.pkaqrby.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0`;
-// Create a MongoClient with a MongoClientOptions object to set the Stable API version
+
 const client = new MongoClient(uri, {
   serverApi: {
     version: ServerApiVersion.v1,
@@ -21,78 +23,76 @@ const client = new MongoClient(uri, {
 
 async function run() {
   try {
-    // Connect the client to the server	(optional starting in v4.7)
     await client.connect();
-const gardenersCollection = client.db("gardenHavenDB").collection('gardeners');
-const tipsCollection = client.db("gardenHavenDB").collection("tips");
 
-   app.get('/seed-gardeners', async (req, res) => {
+    const gardenersCollection = client.db("gardenHavenDB").collection('gardeners');
+    const tipsCollection = client.db("gardenHavenDB").collection("tips");
+
+    app.get('/seed-gardeners', async (req, res) => {
       const count = await gardenersCollection.estimatedDocumentCount();
       if (count > 0) return res.send({ message: 'Already seeded' });
 
       const result = await gardenersCollection.insertMany(gardenersSeed);
       res.send(result);
     });
+
     app.get('/gardeners', async (req, res) => {
-      const activeGardeners = await gardenersCollection
-        .find({ status: 'active' })
-        .limit(6)
-        .toArray();
-        console.log("Active Gardeners",activeGardeners);
-        
+      const activeGardeners = await gardenersCollection.find({ status: 'active' }).limit(6).toArray();
+      console.log("Active Gardeners", activeGardeners);
       res.send(activeGardeners);
     });
-   app.get("/exploreGardeners", async(req,res)=>{
-    const allGardeners = await gardenersCollection.find({}).toArray();
-    res.send(allGardeners)
-   })
-   app.get('/seed-tips', async(req,res)=>{
-    const count = await tipsCollection.estimatedDocumentCount();
-    if(count > 0) 
-      return res.send({message : "Tips already seeded",count})
-    const result = await tipsCollection.insertMany(tipsSeed)
-    res.send(result)
-   })
-  app.get("/tips", async(req,res) =>{
-    const status = req.query.status;
-    let filter = {};
-    if(status === "public"){
-      filter ={availability : "public"}
-    }
-    const result = await tipsCollection.find(filter).limit(50).toArray()
-    res.send(result)
-  })
-   
-   app.get("/tips/:id", async(req,res)=>{
-    const id = req.params.id;
-    const objectId = require("mongodb").ObjectId;
-    const tip = await tipsCollection.findOne({_id: new objectId(id)})
-    res.send(tip)
-   })
-app.patch("/tips/like/:id", async(req,res)=>{
-  const id = req.params.id;
-  const objectId = require("mongodb").ObjectId;
-  const result = await tipsCollection.updateOne({_id: new objectId (id)},
-  {$inc: {totalLiked: 1}}
-);
-res.send(result)
-});
 
-    // Send a ping to confirm a successful connection
+    app.get("/exploreGardeners", async (req, res) => {
+      const allGardeners = await gardenersCollection.find({}).toArray();
+      res.send(allGardeners);
+    });
+
+    app.get('/seed-tips', async (req, res) => {
+      const count = await tipsCollection.estimatedDocumentCount();
+      if (count > 0) return res.send({ message: "Tips already seeded", count });
+      const result = await tipsCollection.insertMany(tipsSeed);
+      res.send(result);
+    });
+
+    app.get("/tips", async (req, res) => {
+      const status = req.query.status;
+      let filter = {};
+      if (status === "public") {
+        filter = { availability: "public" };
+      }
+      const result = await tipsCollection.find(filter).limit(50).toArray();
+      res.send(result);
+    });
+
+    app.get("/tips/:id", async (req, res) => {
+      const id = req.params.id;
+      const ObjectId = require("mongodb").ObjectId;
+      const tip = await tipsCollection.findOne({ _id: new ObjectId(id) });
+      res.send(tip);
+    });
+
+    app.patch("/tips/like/:id", async (req, res) => {
+      const id = req.params.id;
+      const ObjectId = require("mongodb").ObjectId;
+      const result = await tipsCollection.updateOne(
+        { _id: new ObjectId(id) },
+        { $inc: { totalLiked: 1 } }
+      );
+      res.send(result);
+    });
+
     await client.db("admin").command({ ping: 1 });
     console.log("Pinged your deployment. You successfully connected to MongoDB!");
   } finally {
-    // Ensures that the client will close when you finish/error
-    // await client.close();
+ 
   }
 }
+
 run().catch(console.dir);
 
-
 app.get('/', (req, res) => {
-  res.send('Gardening Community & Resource Hub Server is Live!')
-})
-
+  res.send('Gardening Community & Resource Hub Server is Live!');
+});
 app.listen(port, () => {
-  console.log(`Gardening Community Server is running on port ${port}`)
+  console.log(`Example app listening on port ${port}`)
 })
