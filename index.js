@@ -80,6 +80,17 @@ async function run() {
       );
       res.send(result);
     });
+    app.post("/tips",async(req,res)=>{
+      const tipData = req.body;
+      try{
+        const result = await tipsCollection.insertOne(tipData)
+        res.send(result)
+      }
+      catch(error){
+    console.error(error);
+        res.status(500).send({ error: "Failed to insert tip" });
+      }
+    })
 
     await client.db("admin").command({ ping: 1 });
     console.log("Pinged your deployment. You successfully connected to MongoDB!");
