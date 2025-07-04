@@ -3,7 +3,7 @@ const cors = require('cors');
 const app = express();
 const port = process.env.PORT || 3000;
 require('dotenv').config();
-const { MongoClient, ServerApiVersion } = require('mongodb');
+const { MongoClient, ServerApiVersion, ObjectId } = require('mongodb');
 const gardenersSeed = require('./Data/gardeners.json');
 const tipsSeed = require('./GardenTips/gardenTips.json');
 
@@ -55,13 +55,22 @@ async function run() {
     });
 
     app.get("/tips", async (req, res) => {
-      const status = req.query.status;
-      let filter = {};
+      const{ status,email} = req.query;
+      const filter = {};
       if (status === "public") {
-        filter = { availability: "public" };
+        filter.availability = "public"
       }
-      const result = await tipsCollection.find(filter).limit(50).toArray();
+      if(email){
+        filter.userEmail = email;
+      }
+    try{
+        const result = await tipsCollection.find(filter).limit(50).toArray();
       res.send(result);
+    }
+    catch (err){
+      console.error(err);
+          res.status(500).send({ error: "Failed to fetch tips" });
+    }
     });
 
     app.get("/tips/:id", async (req, res) => {
@@ -80,8 +89,19 @@ async function run() {
       );
       res.send(result);
     });
+    app.patch("/tips/:id",async(req,res)=>{
+      const id = req.params.id;
+      const updatedData = req.body;
+      const result = await tipsCollection.updateOne({
+        _id:new ObjectId(id)},
+      {$set:updatedData});
+      res.send(result)
+    })
     app.post("/tips",async(req,res)=>{
-      const tipData = req.body;
+      const tipData ={
+        ...req.body,
+        totalLiked:0,
+      }
       try{
         const result = await tipsCollection.insertOne(tipData)
         res.send(result)
@@ -91,7 +111,19 @@ async function run() {
         res.status(500).send({ error: "Failed to insert tip" });
       }
     })
-
+app.delete("/tips/:id",async (req,res) =>{
+  const id = req.params.id;
+  try{
+    const result = await tipsCollection.deleteOne({_id: new ObjectId(id)});
+    if(result.deletedCount === 0){
+      return res.status(404).send({message: "Tip Not Found"})
+    }
+    res.send({message: 'Tip deleted successfully'})
+  }
+  catch(error) {
+    res.status(500).send({message: 'failed to delete tip'})
+  }
+})
     await client.db("admin").command({ ping: 1 });
     console.log("Pinged your deployment. You successfully connected to MongoDB!");
   } finally {
