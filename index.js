@@ -1,5 +1,5 @@
-const express = require('express');
 const cors = require('cors');
+const express = require('express');
 const app = express();
 const port = process.env.PORT || 3000;
 require('dotenv').config();
@@ -7,7 +7,11 @@ const { MongoClient, ServerApiVersion, ObjectId } = require('mongodb');
 const gardenersSeed = require('./Data/gardeners.json');
 const tipsSeed = require('./GardenTips/gardenTips.json');
 
-app.use(cors());
+app.use(cors({
+  origin:"*",
+    methods: ["GET", "POST", "PATCH", "DELETE"],
+  
+}));
 app.use(express.json());
 app.use('/assets', express.static('assets'));
 
@@ -20,10 +24,10 @@ const client = new MongoClient(uri, {
     deprecationErrors: true,
   }
 });
-
+ 
 async function run() {
   try {
-    await client.connect();
+    // await client.connect();
 
     const gardenersCollection = client.db("gardenHavenDB").collection('gardeners');
     const tipsCollection = client.db("gardenHavenDB").collection("tips");
@@ -82,7 +86,9 @@ async function run() {
 
     app.patch("/tips/like/:id", async (req, res) => {
       const id = req.params.id;
-      const ObjectId = require("mongodb").ObjectId;
+      if(!ObjectId.isValid(id)){
+         return res.status(400).send({ error: "Invalid ID" });
+      }
       const result = await tipsCollection.updateOne(
         { _id: new ObjectId(id) },
         { $inc: { totalLiked: 1 } }
